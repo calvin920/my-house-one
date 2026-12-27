@@ -21,7 +21,11 @@ def _load_cred(name):
     v = os.environ.get(name)
     if v:
         return v.strip()
-    env_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "references", ".env")
+    try:
+        _here = os.path.dirname(os.path.abspath(__file__))
+    except NameError:
+        _here = os.getcwd()
+    env_path = os.path.join(os.path.dirname(_here), "references", ".env")
     if os.path.isfile(env_path):
         with open(env_path, encoding="utf-8") as fh:
             for line in fh:
