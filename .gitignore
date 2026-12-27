@@ -19,3 +19,28 @@ $RECYCLE.BIN/
 *.pem
 id_rsa*
 id_ed25519*
+
+# ---- 技能同步相关 ----
+# 演示用大视频不纳入版本库（Git LFS 在本机不可用：https 被阻断；单文件超 100MB GitHub 直接拒收）
+*.mp4
+*.mov
+*.avi
+*.zip
+*.7z
+# ---- 技能：不纳入公开仓库 ----
+# 第三方来源（有 LICENSE / 作者 / 仓库链接）：guizang、qiaomu、web-access、hyperframes 系列、general-video、motion-graphics
+# 含凭据处理工具：workbuddy-checkin
+# 来源不明，待确认：wewrite 系列、yizhan-shendeng、image-gen
+skills/guizang-social-card-skill/
+skills/qiaomu-anything-to-notebooklm/
+skills/web-access/
+skills/hyperframes/
+skills/hyperframes-design/
+skills/hyperframes-motion/
+skills/general-video/
+skills/motion-graphics/
+skills/workbuddy-checkin/
+skills/wewrite/
+skills/wewrite-*/
+skills/yizhan-shendeng/
+skills/image-gen/

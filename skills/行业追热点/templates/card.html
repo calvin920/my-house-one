@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日追热点</title>
+<style>
+  :root{
+    --bg:#241C15; --card:#2E241B; --line:#40342A; --text:#F5EDE3; --dim:#B8A894;
+    --strong:#FFE01B; --ok:#7BD88F; --warn:#FF8A3D; --pink:#FF375F;
+    --r8:8px; --r16:16px; --r24:24px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+       padding:24px 16px 64px}
+  .wrap{max-width:720px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--dim);font-size:13px;margin-bottom:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r24);
+        padding:20px;margin-bottom:16px;box-shadow:0 4px 12px rgba(36,28,21,.08)}
+  .head{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+  .title{font-size:18px;font-weight:700;line-height:1.45;flex:1}
+  .badge{flex:none;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;color:#241C15}
+  .badge.strong{background:var(--strong)}
+  .badge.ok{background:var(--ok)}
+  .badge.warn{background:var(--warn)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--dim);font-size:13px;margin:12px 0}
+  .meta b{color:var(--text);font-weight:600}
+  .brief{font-size:14px;margin:8px 0 0}
+  .hot{border-left:3px solid var(--pink);padding-left:10px;font-size:14px;color:#E9D9C8;margin-top:10px}
+  .toggle{margin-top:14px;background:transparent;border:1px solid var(--line);color:var(--text);
+          padding:10px 18px;border-radius:999px;font-size:14px;cursor:pointer}
+  .toggle:hover{border-color:var(--strong);color:var(--strong)}
+  .detail{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:14px;font-size:14px}
+  .detail.open{display:block}
+  .detail h4{margin:14px 0 6px;font-size:13px;color:var(--strong);font-weight:700;letter-spacing:.5px}
+  .detail h4:first-child{margin-top:0}
+  .detail ul{margin:0;padding-left:18px}
+  .detail li{margin:4px 0}
+  .score{font-size:12px;color:var(--dim);margin-top:10px}
+  footer{color:var(--dim);font-size:12px;margin-top:28px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>今日追热点</h1>
+  <div class="sub" id="subline"></div>
+  <div id="list"></div>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+/* 数据由技能写入：每条一个对象，字段含义见 SKILL.md 第三节
+   recommend: strong | ok | warn  ; discuss: 激烈 | 一般 | 无讨论
+   detail: { plan:[], tools:[], activity:"" }
+*/
+const CARDS = [
+  {
+    title: "示例：牙科诊所拍的「洗牙前后对比」15 秒",
+    recommend: "strong",
+    account: "某某口腔",
+    likes: 12400,
+    fans: 3100,
+    published: "2026-12-20",
+    brief: "对比前置 + 一句话点出「牙结石不洗会怎样」，全程手机竖拍。",
+    discuss: "激烈：评论区大量问价与问地址",
+    score: 13,
+    detail: {
+      plan: [
+        "0-3 秒：脏牙特写 + 字幕「你以为只是黄？」",
+        "3-9 秒：洗牙实拍，配音只说三句风险",
+        "9-15 秒：干净牙特写 + 「同城可约」引导"
+      ],
+      tools: ["手机 + 环形补光", "剪映字幕模板", "guizang-social-card 出封面"],
+      activity: "无（抖音官方本行业暂无激励活动）"
+    }
+  }
+];
+
+const map = {strong: ["strong","强推"], ok: ["ok","可蹭"], warn: ["warn","慎追"]};
+const num = n => (n == null || n === "未获取") ? "未获取" : Number(n).toLocaleString("zh-CN");
+
+document.getElementById("subline").textContent =
+  `共 ${CARDS.length} 条 · 强推 ${CARDS.filter(c=>c.recommend==="strong").length} 条 · 生成于 ${new Date().toLocaleString("zh-CN")}`;
+
+document.getElementById("list").innerHTML = CARDS.map((c, i) => {
+  const [cls, label] = map[c.recommend] || map.warn;
+  const d = c.detail || {};
+  const li = arr => (arr && arr.length) ? `<ul>${arr.map(x=>`<li>${x}</li>`).join("")}</ul>` : `<ul><li>未获取</li></ul>`;
+  return `
+  <div class="card">
+    <div class="head">
+      <div class="title">${c.title}</div>
+      <span class="badge ${cls}">${label}</span>
+    </div>
+    <div class="meta">
+      <span>来源 <b>${c.account || "未获取"}</b></span>
+      <span>点赞 <b>${num(c.likes)}</b></span>
+      <span>粉丝 <b>${num(c.fans)}</b></span>
+      <span>发布 <b>${c.published || "未获取"}</b></span>
+    </div>
+    <p class="brief">${c.brief || ""}</p>
+    ${c.discuss ? `<div class="hot">评论区：${c.discuss}</div>` : ""}
+    <button class="toggle" onclick="this.nextElementSibling.classList.toggle('open')">追这条 ▾</button>
+    <div class="detail">
+      <h4>复刻思路</h4>${li(d.plan)}
+      <h4>工具组合</h4>${li(d.tools)}
+      <h4>官方话题活动</h4><p>${d.activity || "无"}</p>
+    </div>
+    <div class="score">五维打分 ${c.score != null ? c.score : "未获取"}/15</div>
+  </div>`;
+}).join("");
+
+document.getElementById("foot").textContent =
+  "缺口汇总见 hotspots.md 末行 · 本页不联网，可断网打开";
+</script>
+</body>
+</html>
