@@ -9,11 +9,11 @@
 
 ## 怎么在这台电脑上继续用
 
-本地仓库位置：`D:\GitHub\my-house-one`
+本地仓库位置：`E:\GitHub\my-house-one`
 
 ```bash
 # 进到仓库目录
-cd /d/GitHub/my-house-one
+cd /e/GitHub/my-house-one
 
 # 改完文件后，把改动传上去
 git add .
