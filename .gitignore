@@ -1,0 +1,21 @@
+# Windows 常见无需上传的东西
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# 临时文件
+*.tmp
+*.log
+~$*
+
+# 编辑器
+.vscode/
+.idea/
+
+# 敏感信息（千万别传到 GitHub）
+*.env
+*.key
+*.pem
+id_rsa*
+id_ed25519*
